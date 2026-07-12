@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Watch {{ movie.title }} - {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="watch-shell">
+    <div class="watch-copy">
+        <span class="eyebrow">Now Playing</span>
+        <h1>{{ movie.title }}</h1>
+        <p>{{ movie.description }}</p>
+    </div>
+    <video class="movie-player" controls preload="metadata" poster="{{ movie_cover_url(movie) }}">
+        <source src="{{ url_for('media.movie_video', movie_id=movie.id) }}" type="video/mp4">
+        Your browser does not support the video element.
+    </video>
+    <div class="form-actions left">
+        <a class="button secondary" href="{{ url_for('main.home') }}">Back Home</a>
+        {% if movie.user_id == current_user.id %}
+            <a class="button ghost" href="{{ url_for('movies.edit', movie_id=movie.id) }}">Edit Movie</a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

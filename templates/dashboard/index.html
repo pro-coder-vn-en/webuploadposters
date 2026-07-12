@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% from "partials/forms.html" import csrf_field %}
+
+{% block title %}Dashboard - {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="dashboard-hero">
+    <div>
+        <span class="eyebrow">Dashboard</span>
+        <h1>Hello, {{ current_user.username }}</h1>
+        <p>Manage your movie posters, MP4 uploads, and profile from one focused workspace.</p>
+    </div>
+    <div class="dashboard-stats">
+        <div><strong>{{ poster_count }}</strong><span>Posters</span></div>
+        <div><strong>{{ movie_count }}</strong><span>Movies</span></div>
+    </div>
+</section>
+
+<section class="dashboard-menu" aria-label="Dashboard navigation">
+    <a class="action-tile" href="{{ url_for('main.home') }}"><span>Home</span><small>View public site</small></a>
+    <a class="action-tile" href="{{ url_for('posters.index') }}"><span>Manage Poster</span><small>Create and edit ads</small></a>
+    <a class="action-tile" href="{{ url_for('movies.index') }}"><span>Movie Manager</span><small>Upload and watch videos</small></a>
+    <a class="action-tile" href="{{ url_for('main.profile') }}"><span>Profile</span><small>Account settings</small></a>
+    <form class="action-tile tile-form" method="post" action="{{ url_for('auth.logout') }}">
+        {{ csrf_field() }}
+        <button type="submit"><span>Logout</span><small>End session</small></button>
+    </form>
+</section>
+
+<section class="split-section">
+    <div>
+        <div class="section-heading compact">
+            <span class="eyebrow">Recent</span>
+            <h2>Posters</h2>
+        </div>
+        {% if latest_posters %}
+            <div class="compact-list">
+                {% for poster in latest_posters %}
+                    <a href="{{ url_for('posters.edit', poster_id=poster.id) }}">{{ poster.title }}</a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">No posters yet.</div>
+        {% endif %}
+    </div>
+    <div>
+        <div class="section-heading compact">
+            <span class="eyebrow">Recent</span>
+            <h2>Movies</h2>
+        </div>
+        {% if latest_movies %}
+            <div class="compact-list">
+                {% for movie in latest_movies %}
+                    <a href="{{ url_for('movies.edit', movie_id=movie.id) }}">{{ movie.title }}</a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">No movies yet.</div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
